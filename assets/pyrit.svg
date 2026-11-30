@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="190" viewBox="0 0 580 190">
+  <style>.m{font-family:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace}.s{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}</style>
+  <rect x=".5" y=".5" width="579" height="189" rx="12" fill="#0b0f15" stroke="#222b3a"/>
+  <rect x="24" y="26" width="4" height="22" rx="2" fill="#7ee7c3"/>
+  <text x="40" y="43" class="s" font-size="22" font-weight="700" fill="#e6edf3">microsoft / PyRIT</text>
+  <text x="556" y="42" class="m" font-size="12" fill="#7ee7c3" text-anchor="end">open source</text>
+  <text x="24" y="86" class="s" font-size="15" fill="#c2cbd6">6 merged PRs to Microsoft's AI red-teaming toolkit:</text>
+  <text x="24" y="110" class="s" font-size="15" fill="#c2cbd6">converter bugs, dataset provenance, Python 3.11 typing.</text>
+  <rect x="24" y="136" width="532" height="1" fill="#1b2230"/>
+  <text x="24" y="164" class="m" font-size="13" fill="#8b98a9">Python · LLM security · pytest</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <style>
+    .m{font-family:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace}
+    .s{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+    .cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+    .tk{animation:t 28s linear infinite}@keyframes t{from{transform:translateX(0)}to{transform:translateX(-840px)}}
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f15"/><stop offset="1" stop-color="#121822"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b2230" stroke-width="1"/></pattern>
+    <clipPath id="c"><rect width="1200" height="300" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#grid)" opacity=".55"/>
+    <rect x="0" y="0" width="6" height="300" fill="#ffb454"/>
+    <text x="56" y="64" class="m" font-size="15" fill="#ffb454" letter-spacing="2">~/kushal $ whoami</text>
+    <text x="54" y="128" class="s" font-size="58" font-weight="700" fill="#e6edf3">Kushal Talati</text>
+    <text x="56" y="168" class="m" font-size="18" fill="#8b98a9">low-latency C++ · AI agents &amp; RL environments · full-stack</text>
+    <text x="56" y="200" class="m" font-size="15" fill="#5c6a7d">CS @ Scaler School of Technology + BITS Pilani · ICPC 2026 Chennai Regionals</text>
+    <rect x="56" y="214" width="10" height="18" fill="#ffb454" class="cur"/>
+    <!-- order book -->
+    <g class="m" font-size="13" transform="translate(880,46)">
+      <rect x="-16" y="-24" width="282" height="196" rx="10" fill="#0d121a" stroke="#222b3a"/>
+      <text y="0" fill="#5c6a7d"><tspan x="0">PRICE</tspan><tspan x="150" text-anchor="end">QTY</tspan><tspan x="200">SIDE</tspan></text><text y="24" fill="#ff6b6b"><tspan x="0">100.04</tspan><tspan x="150" text-anchor="end">1,200</tspan><tspan x="200">ask</tspan></text><text y="44" fill="#ff6b6b"><tspan x="0">100.03</tspan><tspan x="150" text-anchor="end">800</tspan><tspan x="200">ask</tspan></text><text y="64" fill="#ff6b6b"><tspan x="0">100.02</tspan><tspan x="150" text-anchor="end">2,450</tspan><tspan x="200">ask</tspan></text><text y="96" fill="#7ee7c3"><tspan x="0">100.00</tspan><tspan x="150" text-anchor="end">3,100</tspan><tspan x="200">bid</tspan></text><text y="116" fill="#7ee7c3"><tspan x="0">99.99</tspan><tspan x="150" text-anchor="end">1,750</tspan><tspan x="200">bid</tspan></text><text y="136" fill="#7ee7c3"><tspan x="0">99.98</tspan><tspan x="150" text-anchor="end">640</tspan><tspan x="200">bid</tspan></text>
+      <rect x="-6" y="72" width="262" height="1" fill="#ffb454" opacity=".6"/>
+      <rect x="-6" y="82" width="262" height="20" fill="#7ee7c3" opacity=".08"/>
+      <rect x="-6" y="50" width="262" height="20" fill="#ff6b6b" opacity=".08"/>
+      <text x="0" y="162" fill="#ffb454">p99 add 84 ns · O(1) cancel</text>
+    </g>
+    <!-- ticker -->
+    <rect x="0" y="262" width="1200" height="38" fill="#0d121a"/>
+    <rect x="0" y="262" width="1200" height="1" fill="#222b3a"/>
+    <g class="tk m" font-size="13"><text x="24" y="286" fill="#8b98a9" xml:space="preserve" textLength="820" lengthAdjust="spacing"><tspan fill="#ffb454">PYRIT</tspan> 6 PRs merged  ·  <tspan fill="#ffb454">ORDERBOOK</tspan> 5x vs std::map  ·  <tspan fill="#ffb454">CF</tspan> specialist  ·  <tspan fill="#ffb454">ICPC</tspan> regionalist  ·  <tspan fill="#ffb454">CP</tspan> 1000+ solved  ·  </text><text x="864" y="286" fill="#8b98a9" xml:space="preserve" textLength="820" lengthAdjust="spacing"><tspan fill="#ffb454">PYRIT</tspan> 6 PRs merged  ·  <tspan fill="#ffb454">ORDERBOOK</tspan> 5x vs std::map  ·  <tspan fill="#ffb454">CF</tspan> specialist  ·  <tspan fill="#ffb454">ICPC</tspan> regionalist  ·  <tspan fill="#ffb454">CP</tspan> 1000+ solved  ·  </text><text x="1704" y="286" fill="#8b98a9" xml:space="preserve" textLength="820" lengthAdjust="spacing"><tspan fill="#ffb454">PYRIT</tspan> 6 PRs merged  ·  <tspan fill="#ffb454">ORDERBOOK</tspan> 5x vs std::map  ·  <tspan fill="#ffb454">CF</tspan> specialist  ·  <tspan fill="#ffb454">ICPC</tspan> regionalist  ·  <tspan fill="#ffb454">CP</tspan> 1000+ solved  ·  </text></g>
+  </g>
+</svg>
