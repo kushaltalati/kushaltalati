@@ -4,7 +4,6 @@
 Every slice is 1000px wide so they line up into one continuous page.
 Re-run it to refresh; rating data comes from the public Codeforces API. If the API is down, the existing files are kept.
 """
-import datetime
 import json
 import os
 import sys
@@ -84,29 +83,48 @@ def side_box(x, y, w, title, lines_svg, h):
             f'{lines_svg}')
 
 
+# ---------------------------------------------------------------- nav bar (one slice per link)
+NAV = [("logo", 190), ("HOME", 80), ("PROBLEMSET", 130), ("SUBMISSIONS", 130), ("RATING", 90), ("CONTACT", 100), ("where", 280)]
+
+
+def nav():
+    h, r = 53, 8
+    for i, (label, w) in enumerate(NAV):
+        first, last = i == 0, i == len(NAV) - 1
+        if first:
+            bg = f"M0,{h} V{r} Q0,0 {r},0 H{w} V{h} Z"
+            edge = f'<path d="M.5,{h} V{r} Q.5,.5 {r},.5 H{w}" stroke="{BORDER}" fill="none"/>'
+        elif last:
+            bg = f"M0,0 H{w - r} Q{w},0 {w},{r} V{h} H0 Z"
+            edge = f'<path d="M0,.5 H{w - r} Q{w - .5},.5 {w - .5},{r} V{h}" stroke="{BORDER}" fill="none"/>'
+        else:
+            bg = f"M0,0 H{w} V{h} H0 Z"
+            edge = f'<path d="M0,.5 H{w}" stroke="{BORDER}" fill="none"/>'
+        if label == "logo":
+            t = f'<text x="24" y="35" class="v" font-size="20" font-weight="bold" fill="#333">kushal<tspan fill="{BLUE}">talati</tspan></text>'
+        elif label == "where":
+            t = f'<text x="{w - 24}" y="33" class="v" font-size="12" fill="#888" text-anchor="end">Surat, India</text>'
+        else:
+            on = label == "PROBLEMSET"
+            t = (f'<text x="{w / 2}" y="33" class="v" font-size="12" text-anchor="middle" fill="{BLUE if on else "#000"}" '
+                 f'font-weight="{"bold" if on else "normal"}">{label}</text>')
+            if on:
+                t += f'<rect x="{w / 2 - 44}" y="41" width="88" height="2" fill="{BLUE}"/>'
+        body = (f'<path d="{bg}" fill="#f7f7f7"/>{edge}<path d="M0,{h - .5} H{w}" stroke="{GRID}" fill="none"/>{t}')
+        write(f"nav-{i + 1}.svg",
+              f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+              f'<style>.v{{font-family:{SANS}}}</style>{body}</svg>')
+
+
 # ---------------------------------------------------------------- statement
-def statement(rating, max_rating, contests):
-    _, cur_name, cur_col = rank_of(rating)
+def statement(max_rating, contests):
     _, max_name, max_col = rank_of(max_rating)
     b = []
-    # top bar + menu
-    b.append(f'<rect x="1" y="1" width="{W - 2}" height="52" rx="7" fill="#f7f7f7"/><rect x="1" y="30" width="{W - 2}" height="23" fill="#f7f7f7"/>')
-    b.append(f'<path d="M1,53 H{W - 1}" stroke="{GRID}"/>')
-    b.append(f'<text x="24" y="35" class="v" font-size="20" font-weight="bold" fill="#333">kushal<tspan fill="{BLUE}">talati</tspan></text>')
-    menu = ["HOME", "PROBLEMSET", "SUBMISSIONS", "RATING", "CONTACT"]
-    x = 210
-    for i, m in enumerate(menu):
-        col = "#000" if i != 1 else BLUE
-        b.append(f'<text x="{x}" y="33" class="v" font-size="12" fill="{col}" font-weight="{"bold" if i == 1 else "normal"}">{m}</text>')
-        x += len(m) * 8.6 + 26
-    b.append(f'<text x="{W - 24}" y="33" class="v" font-size="12" fill="#888" text-anchor="end">Surat, India</text>')
-
-    # problem statement, main column 32..680
     cx = 356
-    b.append(f'<text x="{cx}" y="104" class="s" font-size="30" font-weight="bold" text-anchor="middle">K. Kushal Talati</text>')
+    b.append(f'<text x="{cx}" y="58" class="s" font-size="30" font-weight="bold" text-anchor="middle">K. Kushal Talati</text>')
     for i, t in enumerate(["time limit per test: 84 nanoseconds", "memory limit per test: 12 megabytes",
                            "input: a hard problem", "output: a fast, tested solution"]):
-        b.append(f'<text x="{cx}" y="{130 + i * 20}" class="s" font-size="16" text-anchor="middle">{t}</text>')
+        b.append(f'<text x="{cx}" y="{84 + i * 20}" class="s" font-size="16" text-anchor="middle">{t}</text>')
     para = [
         'You are given a computer science student at <tspan font-style="italic">Scaler School of Technology</tspan>',
         'and <tspan font-style="italic">BITS Pilani</tspan> who solves problems in three dimensions: <tspan font-weight="bold">systems</tspan>',
@@ -114,9 +132,9 @@ def statement(rating, max_rating, contests):
         'on real software) and <tspan font-weight="bold">products</tspan> (full-stack apps people use).',
     ]
     for i, t in enumerate(para):
-        b.append(f'<text x="32" y="{236 + i * 24}" class="s" font-size="18">{t}</text>')
-    b.append('<text x="32" y="344" class="s" font-size="18">Determine whether this candidate should join your team in <tspan font-weight="bold">2027</tspan>.</text>')
-    b.append('<text x="32" y="388" class="s" font-size="22" font-weight="bold">Constraints</text>')
+        b.append(f'<text x="32" y="{190 + i * 24}" class="s" font-size="18">{t}</text>')
+    b.append('<text x="32" y="298" class="s" font-size="18">Determine whether this candidate should join your team in <tspan font-weight="bold">2027</tspan>.</text>')
+    b.append('<text x="32" y="342" class="s" font-size="22" font-weight="bold">Constraints</text>')
     cons = [
         '<tspan font-style="italic">merged PRs into microsoft/PyRIT</tspan> = 6',
         '<tspan font-style="italic">problems solved</tspan> ≥ 2000, <tspan font-style="italic">CodeChef max</tspan> = 1690',
@@ -125,33 +143,34 @@ def statement(rating, max_rating, contests):
         'It is guaranteed that the answer exists.',
     ]
     for i, t in enumerate(cons):
-        b.append(f'<text x="50" y="{416 + i * 26}" class="s" font-size="18">•  {t}</text>')
+        b.append(f'<text x="50" y="{370 + i * 26}" class="s" font-size="18">•  {t}</text>')
 
-    # sidebar 710..976
     sx, sw = 710, 266
-    lines = (f'<circle class="pulse" cx="{sx + 18}" cy="122" r="5" fill="#0a0"/>'
-             f'<text x="{sx + 30}" y="127" class="v" font-size="12" fill="#0a0" font-weight="bold">Contest is running</text>'
-             f'<text x="{sx + 12}" y="150" class="v" font-size="12" fill="#333">open to: systems, infra, AI agents</text>'
-             f'<text x="{sx + 12}" y="170" class="v" font-size="12" fill="#333">format: internship, summer 2027</text>')
-    b.append(side_box(sx, 76, sw, "Summer Internships 2027", lines, 110))
-    y0 = 206
+    lines = (f'<circle class="pulse" cx="{sx + 18}" cy="76" r="5" fill="#0a0"/>'
+             f'<text x="{sx + 30}" y="81" class="v" font-size="12" fill="#0a0" font-weight="bold">Contest is running</text>'
+             f'<text x="{sx + 12}" y="104" class="v" font-size="12" fill="#333">open to: systems, infra, AI agents</text>'
+             f'<text x="{sx + 12}" y="124" class="v" font-size="12" fill="#333">format: internship, summer 2027</text>')
+    b.append(side_box(sx, 30, sw, "Summer Internships 2027", lines, 110))
+    y0 = 160
     rows = [
-        ("Rating", f'<tspan fill="{cur_col}" font-weight="bold">{rating}</tspan> <tspan fill="#888">({cur_name})</tspan>'),
-        ("Max", f'<tspan fill="{max_col}" font-weight="bold">{max_rating}</tspan> <tspan fill="#888">({max_name})</tspan>'),
+        ("Max rating", f'<tspan fill="{max_col}" font-weight="bold">{max_rating}</tspan> <tspan fill="#888">({max_name})</tspan>'),
         ("Contribution", '<tspan fill="#0a0" font-weight="bold">+6</tspan> <tspan fill="#888">merged PRs</tspan>'),
         ("ICPC", "Chennai regionals 2026"),
         ("Solved", "2000+ problems"),
     ]
-    rl = f'<text x="{sx + 12}" y="{y0 + 54}" class="v" font-size="15" font-weight="bold" fill="{cur_col}">{HANDLE}</text>'
+    rl = f'<text x="{sx + 12}" y="{y0 + 54}" class="v" font-size="15" font-weight="bold" fill="{max_col}">{HANDLE}</text>'
     for i, (k, v) in enumerate(rows):
         rl += f'<text x="{sx + 12}" y="{y0 + 82 + i * 22}" class="v" font-size="12" fill="#333">{k}: {v}</text>'
-    b.append(side_box(sx, y0, sw, "Contestant", rl, 186))
-    style = ".pulse{animation:p 1.6s ease-in-out infinite;transform-origin:728px 122px}@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.5)}}"
-    write("statement.svg", svg(540, "".join(b), top=True, style=style))
+    b.append(side_box(sx, y0, sw, "Contestant", rl, 164))
+    style = f".pulse{{animation:p 1.6s ease-in-out infinite;transform-origin:{sx + 18}px 76px}}@keyframes p{{0%,100%{{opacity:1;transform:scale(1)}}50%{{opacity:.35;transform:scale(1.5)}}}}"
+    write("statement.svg", svg(496, "".join(b), style=style))
 
 
 # ---------------------------------------------------------------- submissions
-COLS = [("When", 24), ("Problem", 124), ("Lang", 590), ("Verdict", 694), ("Note", 862)]
+NOTE_X = 884
+COLS = [("When", 24), ("Problem", 124), ("Lang", 590), ("Verdict", 694), ("Note", NOTE_X)]
+# row index -> (rejected verdict shown first, note shown with it)
+RETRY = {1: ("Time limit exceeded on test 5", "std::map")}
 SUBS = [
     ("Oct 2026", "microsoft/PyRIT", "6 merged PRs to Microsoft's AI red-teaming toolkit", "Python 3", "6 merged"),
     ("Oct 2026", "Low-latency order book", "std::map vs heap vs tick array + bitmap · team of 2", "C++17", "p99 84 ns"),
@@ -186,70 +205,26 @@ def submission_row(i, row):
          f'<text x="124" y="25" class="v" font-size="14" font-weight="bold" fill="{BLUE}">{esc(title)}</text>',
          f'<text x="124" y="45" class="v" font-size="11.5" fill="#666">{esc(sub)}</text>',
          f'<text x="590" y="34" class="v" font-size="12" fill="#333">{esc(lang)}</text>']
-    steps = ["In queue", "Running on test 1", f"Running on test {tests // 2}", f"Running on test {tests}"]
-    for k, s in enumerate(steps):
-        b.append(f'<text x="694" y="34" class="v f" font-size="12" fill="#666" style="animation-delay:{d0 + k * 0.22:.2f}s">{s}</text>')
-    b.append(f'<text x="694" y="34" class="v ac" font-size="13" font-weight="bold" fill="#0a0" style="animation-delay:{d0 + 4 * 0.22:.2f}s">Accepted</text>')
-    b.append(f'<text x="862" y="34" class="v ac" font-size="12" fill="#333" style="animation-delay:{d0 + 4 * 0.22:.2f}s">{esc(note)}</text>')
+
+    def flash(text, start, dur, fill_="#666", size=12, x=694):
+        b.append(f'<text x="{x}" y="34" class="v f" font-size="{size}" fill="{fill_}" '
+                 f'style="animation-duration:{dur:.2f}s;animation-delay:{start:.2f}s">{esc(text)}</text>')
+
+    t = d0
+    if i in RETRY:  # first attempt fails the way the real first version did, then the rewrite passes
+        verdict, first_note = RETRY[i]
+        for s in ["In queue", "Running on test 1", "Running on test 5"]:
+            flash(s, t, .22); t += .22
+        flash(verdict, t, 1.5, "#0000aa", 11)
+        flash(first_note, t, 1.5, "#888", 12, NOTE_X); t += 1.5
+    for s in ["In queue", "Running on test 1", f"Running on test {tests // 2}", f"Running on test {tests}"]:
+        flash(s, t, .22); t += .22
+    b.append(f'<text x="694" y="34" class="v ac" font-size="13" font-weight="bold" fill="#0a0" style="animation-delay:{t:.2f}s">Accepted</text>')
+    b.append(f'<text x="{NOTE_X}" y="34" class="v ac" font-size="12" fill="#333" style="animation-delay:{t:.2f}s">{esc(note)}</text>')
     b.append(f'<text x="{W - 26}" y="34" class="v" font-size="14" fill="#bbb" text-anchor="end">›</text>')
     style = (".f{opacity:0;animation:f .22s linear}@keyframes f{0%,100%{opacity:1}}"
              ".ac{opacity:0;animation:a .3s ease-out forwards}@keyframes a{to{opacity:1}}")
     write(f"sub-{i + 1}.svg", svg(h, "".join(b), style=style))
-
-
-# ---------------------------------------------------------------- rating graph
-def rating_graph(hist):
-    H, L, R, T, B = 360, 64, 32, 58, 48
-    lo, hi = 300, max(1700, max(x["newRating"] for x in hist) + 150)
-    ts = [x["ratingUpdateTimeSeconds"] for x in hist]
-    t0, t1 = min(ts), max(ts)
-
-    def X(t): return L + (t - t0) / max(1, (t1 - t0)) * (W - L - R)
-    def Y(r): return T + (hi - r) / (hi - lo) * (H - T - B)
-
-    bands = [(0, 1200, "#e5e5e5"), (1200, 1400, "#c8f7c8"), (1400, 1600, "#c6efe2"), (1600, 1900, "#dadaff"),
-             (1900, 2100, "#f5c8f5"), (2100, 2400, "#ffe6b3")]
-    b = [f'<text x="24" y="34" class="v" font-size="17" font-weight="bold">Rating</text>',
-         f'<text x="{W - 24}" y="34" class="v" font-size="11" fill="#888" text-anchor="end">'
-         f'{HANDLE} · {len(hist)} rated contests · data from the Codeforces API</text>']
-    for a, c, col in bands:
-        y1, y2 = Y(min(c, hi)), Y(max(a, lo))
-        if y2 > y1:
-            b.append(f'<rect x="{L}" y="{y1:.1f}" width="{W - L - R}" height="{y2 - y1:.1f}" fill="{col}"/>')
-    for r in range(400, hi + 1, 200):
-        b.append(f'<text x="{L - 8}" y="{Y(r) + 4:.1f}" class="v" font-size="11" fill="#666" text-anchor="end">{r}</text>')
-    y_first = datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).year + 1
-    y_last = datetime.datetime.fromtimestamp(t1, datetime.timezone.utc).year
-    for yr in range(y_first, y_last + 1):
-        t = datetime.datetime(yr, 1, 1, tzinfo=datetime.timezone.utc).timestamp()
-        b.append(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{T}" y2="{H - B}" stroke="#bbb" stroke-dasharray="3 3"/>'
-                 f'<text x="{X(t):.1f}" y="{H - B + 18}" class="v" font-size="11" fill="#666" text-anchor="middle">Jan {yr}</text>')
-    nxt = next((lo_ for lo_, _, _ in RANKS if lo_ > max(x["newRating"] for x in hist)), None)
-    if nxt:
-        name = rank_of(nxt)[1]
-        b.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(nxt):.1f}" y2="{Y(nxt):.1f}" stroke="#6666ff" stroke-dasharray="6 4"/>'
-                 f'<text x="{W - R - 6}" y="{Y(nxt) - 6:.1f}" class="v" font-size="11" fill="#4444cc" text-anchor="end">next: {name} ({nxt})</text>')
-    pts = " ".join(f"{X(x['ratingUpdateTimeSeconds']):.1f},{Y(x['newRating']):.1f}" for x in hist)
-    b.append(f'<polyline class="line" pathLength="1" points="{pts}" fill="none" stroke="#edc240" stroke-width="2.2"/>')
-    n = len(hist)
-    for i, x in enumerate(hist):
-        b.append(f'<circle class="pt" style="animation-delay:{0.3 + 2.2 * i / n:.2f}s" cx="{X(x["ratingUpdateTimeSeconds"]):.1f}" '
-                 f'cy="{Y(x["newRating"]):.1f}" r="3.2" fill="#fff" stroke="#edc240" stroke-width="2"/>')
-    m = max(hist, key=lambda x: x["newRating"])
-    mx, my = X(m["ratingUpdateTimeSeconds"]), Y(m["newRating"])
-    _, mname, mcol = rank_of(m["newRating"])
-    b.append(f'<g class="mx"><circle cx="{mx:.1f}" cy="{my:.1f}" r="5.5" fill="{mcol}"/>'
-             f'<text x="{mx:.1f}" y="{my - 13:.1f}" class="v" font-size="12" font-weight="bold" fill="{mcol}" text-anchor="middle">'
-             f'max {m["newRating"]} · {mname}</text></g>')
-    last = hist[-1]
-    lx, ly = X(last["ratingUpdateTimeSeconds"]), Y(last["newRating"])
-    b.append(f'<circle class="now" cx="{lx:.1f}" cy="{ly:.1f}" r="5" fill="none" stroke="#edc240" stroke-width="2"/>')
-    style = (".line{stroke-dasharray:1;stroke-dashoffset:1;animation:d 2.6s ease-out .3s forwards}@keyframes d{to{stroke-dashoffset:0}}"
-             ".pt{opacity:0;animation:o .3s forwards}@keyframes o{to{opacity:1}}"
-             ".mx{opacity:0;animation:o .5s 2.9s forwards}"
-             f".now{{transform-origin:{lx:.1f}px {ly:.1f}px;animation:r 2s 3s ease-out infinite;opacity:0}}"
-             "@keyframes r{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3)}}")
-    write("rating.svg", svg(H, "".join(b), style=style))
 
 
 # ---------------------------------------------------------------- tags, example, note, buttons
@@ -325,7 +300,7 @@ def buttons():
 
 def footer():
     b = (f'<text x="{W / 2}" y="30" class="v" font-size="11" fill="#999" text-anchor="middle">'
-         'rendered by scripts/render.py · rating data from the Codeforces API</text>')
+         'rendered by scripts/render.py</text>')
     write("footer.svg", svg(52, b, bottom=True))
 
 
@@ -345,11 +320,11 @@ def main():
     except Exception as e:  # keep the last good render
         print(f"Codeforces API unavailable, keeping existing assets: {e}", file=sys.stderr)
         return
-    statement(info.get("rating", hist[-1]["newRating"]), info.get("maxRating", max(x["newRating"] for x in hist)), len(hist))
+    nav()
+    statement(info.get("maxRating", max(x["newRating"] for x in hist)), len(hist))
     submissions_head()
     for i, row in enumerate(SUBS):
         submission_row(i, row)
-    rating_graph(hist)
     tags()
     example()
     note()
