@@ -169,11 +169,12 @@ def statement(max_rating, contests):
 # ---------------------------------------------------------------- submissions
 NOTE_X = 884
 COLS = [("When", 24), ("Problem", 124), ("Lang", 590), ("Verdict", 694), ("Note", NOTE_X)]
-# row index -> (rejected verdict shown first, note shown with it)
-RETRY = {1: ("Time limit exceeded on test 5", "std::map")}
+# title -> rejected verdict (an earlier attempt of the row above it)
+REJECTED = {"Low-latency order book · first attempt": "Time limit exceeded on test 5"}
 SUBS = [
     ("Oct 2026", "microsoft/PyRIT", "6 merged PRs to Microsoft's AI red-teaming toolkit", "Python 3", "6 merged"),
-    ("Oct 2026", "Low-latency order book", "std::map vs heap vs tick array + bitmap · team of 2", "C++17", "p99 84 ns"),
+    ("Oct 2026", "Low-latency order book", "flat tick array + occupancy bitmap · team of 2", "C++17", "p99 84 ns"),
+    ("Oct 2026", "Low-latency order book · first attempt", "std::map baseline: tree walk and malloc on every order", "C++17", "5x slower"),
     ("Nov 2026", "resumancer", "job posting in, tailored one-page resume out", "Python 3", "Claude skill"),
     ("Jul 2026", "Scaler AI Labs · SDE intern", "RL environments: production-app replicas + graders", "Python, TS", "9 months"),
     ("Jun 2026", "aegis", "content moderation: 7 harm classes, human review", "TypeScript", "live demo"),
@@ -211,15 +212,12 @@ def submission_row(i, row):
                  f'style="animation-duration:{dur:.2f}s;animation-delay:{start:.2f}s">{esc(text)}</text>')
 
     t = d0
-    if i in RETRY:  # first attempt fails the way the real first version did, then the rewrite passes
-        verdict, first_note = RETRY[i]
-        for s in ["In queue", "Running on test 1", "Running on test 5"]:
-            flash(s, t, .22); t += .22
-        flash(verdict, t, 1.5, "#0000aa", 11)
-        flash(first_note, t, 1.5, "#888", 12, NOTE_X); t += 1.5
     for s in ["In queue", "Running on test 1", f"Running on test {tests // 2}", f"Running on test {tests}"]:
         flash(s, t, .22); t += .22
-    b.append(f'<text x="694" y="34" class="v ac" font-size="13" font-weight="bold" fill="#0a0" style="animation-delay:{t:.2f}s">Accepted</text>')
+    if title in REJECTED:  # an earlier attempt, listed the way a status page lists every submission
+        b.append(f'<text x="694" y="34" class="v ac" font-size="11" fill="#0000aa" style="animation-delay:{t:.2f}s">{esc(REJECTED[title])}</text>')
+    else:
+        b.append(f'<text x="694" y="34" class="v ac" font-size="13" font-weight="bold" fill="#0a0" style="animation-delay:{t:.2f}s">Accepted</text>')
     b.append(f'<text x="{NOTE_X}" y="34" class="v ac" font-size="12" fill="#333" style="animation-delay:{t:.2f}s">{esc(note)}</text>')
     b.append(f'<text x="{W - 26}" y="34" class="v" font-size="14" fill="#bbb" text-anchor="end">›</text>')
     style = (".f{opacity:0;animation:f .22s linear}@keyframes f{0%,100%{opacity:1}}"
@@ -247,34 +245,44 @@ def tags():
     write("tags.svg", svg(y + 44, "".join(b)))
 
 
+OUTPUT = ["kushal.bt21@gmail.com", "linkedin.com/in/kushaltalati", "codeforces.com/profile/kushaltalati_07"]
+
+
 def example():
+    """Input box + output header in one slice, then one slice per output line so each line can be a link."""
     cmd = "contact kushaltalati"
-    out = ["kushal.bt21@gmail.com", "linkedin.com/in/kushaltalati",
-           "codeforces.com/profile/kushaltalati_07"]
     n = len(cmd)
     cw = 8.8  # monospace char width at 16px
     b = ['<text x="24" y="34" class="v" font-size="17" font-weight="bold">Example</text>',
          f'<rect x="24" y="52" width="{W - 48}" height="76" fill="#f8f8f8" stroke="#ccc"/>',
          f'<rect x="24" y="52" width="{W - 48}" height="26" fill="#efefef" stroke="#ccc"/>',
          '<text x="34" y="70" class="v" font-size="13" font-weight="bold">input</text>',
-         f'<text x="{W - 34}" y="70" class="v" font-size="12" fill="{BLUE}" text-anchor="end">Copy</text>',
          f'<clipPath id="ty"><rect class="typ" x="36" y="84" width="{n * cw:.0f}" height="34"/></clipPath>',
          f'<text x="36" y="108" class="m" font-size="16" textLength="{n * cw:.0f}" lengthAdjust="spacingAndGlyphs" clip-path="url(#ty)">{cmd}</text>',
          f'<rect class="caret" x="36" y="94" width="9" height="18" fill="#333"/>',
-         f'<rect x="24" y="146" width="{W - 48}" height="120" fill="#f8f8f8" stroke="#ccc"/>',
+         f'<rect x="24" y="172" width="{W - 48}" height="12" fill="#f8f8f8"/>',
          f'<rect x="24" y="146" width="{W - 48}" height="26" fill="#efefef" stroke="#ccc"/>',
+         f'<path d="M24,172 V184 M{W - 24},172 V184" stroke="#ccc"/>',
          '<text x="34" y="164" class="v" font-size="13" font-weight="bold">output</text>',
-         f'<text x="{W - 34}" y="164" class="v" font-size="12" fill="{BLUE}" text-anchor="end">Copy</text>']
-    for i, line in enumerate(out):
-        b.append(f'<text x="36" y="{200 + i * 24}" class="m o" font-size="16" style="animation-delay:{1.9 + i * 0.25:.2f}s">{line}</text>')
+         f'<text x="{W - 34}" y="164" class="v" font-size="11" fill="#888" text-anchor="end">click a line to open it</text>']
     T = 1.6
     style = (f".typ{{transform-origin:36px 0;transform:scaleX(0);animation:t {T}s steps({n}) .3s forwards}}"
              "@keyframes t{to{transform:scaleX(1)}}"
              f".caret{{animation:c {T}s steps({n}) .3s forwards,b 1s steps(1) {T + .3}s infinite}}"
              f"@keyframes c{{to{{transform:translateX({n * cw:.0f}px)}}}}"
-             "@keyframes b{50%{opacity:0}}"
-             ".o{opacity:0;animation:o .3s forwards}@keyframes o{to{opacity:1}}")
-    write("example.svg", svg(290, "".join(b), style=style))
+             "@keyframes b{50%{opacity:0}}")
+    write("example.svg", svg(184, "".join(b), style=style))
+    ostyle = ".o{opacity:0;animation:o .3s forwards}@keyframes o{to{opacity:1}}"
+    for i, line in enumerate(OUTPUT):
+        body = (f'<rect x="24" y="0" width="{W - 48}" height="26" fill="#f8f8f8"/>'
+                f'<path d="M24,0 V26 M{W - 24},0 V26" stroke="#ccc"/>'
+                f'<g class="o" style="animation-delay:{1.9 + i * 0.25:.2f}s">'
+                f'<text x="36" y="18" class="m" font-size="16" fill="{BLUE}">{line}</text>'
+                f'<text x="{W - 36}" y="18" class="v" font-size="12" fill="{BLUE}" text-anchor="end">open ↗</text></g>')
+        write(f"out-{i + 1}.svg", svg(26, body, style=ostyle))
+    body = (f'<rect x="24" y="0" width="{W - 48}" height="12" fill="#f8f8f8"/>'
+            f'<path d="M24,0 V12 H{W - 24} V0" stroke="#ccc" fill="none"/>')
+    write("out-end.svg", svg(30, body))
 
 
 def note():
@@ -285,7 +293,7 @@ def note():
     write("note.svg", svg(134, "".join(b)))
 
 
-BUTTONS = [("Submit by email", "#0a0"), ("LinkedIn", BLUE), ("Codeforces", BLUE), ("CodeChef", BLUE)]
+BUTTONS = [("Submit by email", "#0a0"), ("Resume (PDF)", BLUE), ("LinkedIn", BLUE), ("Codeforces", BLUE)]
 
 
 def buttons():
