@@ -1,38 +1,43 @@
-<a href="https://github.com/kushaltalati"><img src="./assets/hero.svg" width="100%" alt="Kushal Talati: low-latency C++, AI agents and RL environments, full-stack. CS at Scaler School of Technology and BITS Pilani. ICPC 2026 Chennai Regionals."/></a>
+<img src="./assets/statement.svg" width="100%" alt="K. Kushal Talati. Time limit 84 nanoseconds. CS student at Scaler School of Technology and BITS Pilani working on systems, AI agents and full-stack products. 6 merged PRs into microsoft/PyRIT, 1000+ problems solved, Codeforces max 1418, ICPC 2026 Chennai Regionals."/>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/kushaltalati/"><img src="https://img.shields.io/badge/linkedin-kushaltalati-0b0f15?style=flat-square&logo=linkedin&logoColor=ffb454&labelColor=0b0f15&color=1b2230"/></a>
-  <a href="https://codeforces.com/profile/kushaltalati_07"><img src="https://img.shields.io/badge/codeforces-specialist-0b0f15?style=flat-square&logo=codeforces&logoColor=ffb454&labelColor=0b0f15&color=1b2230"/></a>
-  <a href="https://www.codechef.com/users/kushaltalati"><img src="https://img.shields.io/badge/codechef-3★-0b0f15?style=flat-square&logo=codechef&logoColor=ffb454&labelColor=0b0f15&color=1b2230"/></a>
-  <a href="https://leetcode.com/u/kushaltalati/"><img src="https://img.shields.io/badge/leetcode-kushaltalati-0b0f15?style=flat-square&logo=leetcode&logoColor=ffb454&labelColor=0b0f15&color=1b2230"/></a>
-  <a href="mailto:kushal.bt21@gmail.com"><img src="https://img.shields.io/badge/email-kushal.bt21@gmail.com-0b0f15?style=flat-square&logo=gmail&logoColor=ffb454&labelColor=0b0f15&color=1b2230"/></a>
-</p>
+#### Submissions
 
-<img src="./assets/metrics.svg" width="100%" alt="6 PRs merged into microsoft/PyRIT | 84 ns p99 add on a C++ order book | 1000+ DSA/CP problems | Codeforces max 1418 | ICPC 2026 Chennai Regionals"/>
+| When | Problem | Lang | Verdict | Time | Note |
+|:--|:--|:--|:--|--:|:--|
+| Oct 2026 | [**microsoft/PyRIT**](https://github.com/microsoft/PyRIT/pulls?q=is%3Apr+author%3Akushaltalati+is%3Amerged): fixes to Microsoft's AI red-teaming toolkit | Python | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | 6 PRs merged |
+| Oct 2026 | [**Low-latency order book**](https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110): std::map vs heap vs tick array + bitmap | C++17 | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | 84 ns | p99 add · 5x vs std::map · team of 2 |
+| Nov 2026 | [**resumancer**](https://github.com/kushaltalati/resumancer): job posting in, tailored one-page resume out | Python | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | Claude Code skill |
+| Jul 2026 | **Scaler AI Labs**, SDE intern: RL environments, app replicas + task graders | Python · TS | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | 9 mo | Nov 2025 – Jul 2026 |
+| Jun 2026 | [**aegis**](https://github.com/kushaltalati/aegis): content moderation, 7 harm classes, human review queue | TypeScript | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | [live](https://aegis-one-livid.vercel.app) |
+| Jun 2026 | [**web-automation-agent**](https://github.com/kushaltalati/web-automation-agent): an LLM drives a real browser | Python | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | Playwright · Llama 4 |
+| Jun 2026 | [**search-typeahead**](https://github.com/kushaltalati/search-typeahead): autocomplete over a consistent-hashing cache | Node.js | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | system design |
+| Jun 2026 | [**minidb**](https://github.com/AkshatKushwaha-exe/minidb-adbms): relational DB engine from scratch | C++ | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | storage · B-tree · MVCC |
+| May 2026 | [**notebooklm-rag**](https://github.com/kushaltalati/notebooklm-rag): chat with your PDF | TypeScript | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | [live](https://notebooklm-rag-eta.vercel.app) |
+| Oct 2025 | [**poker**](https://github.com/kushaltalati/poker): multiplayer Texas Hold'em over WebSockets | JavaScript | <img src="https://img.shields.io/badge/Accepted-00aa00?style=flat-square" alt="Accepted"/> | | [live](https://poker-frontend-tau.vercel.app) |
 
-### now
+#### Rating
 
-I write C++ that cares about nanoseconds and Python that lets agents act on real software. Until July 2026 I was an SDE intern at **Scaler AI Labs**, building reinforcement-learning environments: full-stack replicas of production apps with task graders that score agent runs end to end. Today I'm on the ICPC regionals with team *O(1) hope*, contributing to open source, and looking for **2027 internships** in systems, infra and AI agents.
+<a href="https://codeforces.com/profile/kushaltalati_07"><img src="./assets/rating.svg" width="100%" alt="Codeforces rating graph for kushaltalati_07: 43 rated contests, max 1418 (specialist)"/></a>
 
-### selected work
+#### Problem tags
 
-<p align="center">
-  <a href="https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110"><img src="./assets/orderbook.svg" width="49%" alt="low-latency order book"/></a>
-  <a href="https://github.com/microsoft/PyRIT/pulls?q=is%3Apr+author%3Akushaltalati+is%3Amerged"><img src="./assets/pyrit.svg" width="49%" alt="microsoft/PyRIT contributions"/></a>
-</p>
-<p align="center">
-  <a href="https://github.com/kushaltalati/resumancer"><img src="./assets/resumancer.svg" width="49%" alt="resumancer"/></a>
-  <a href="https://github.com/kushaltalati/aegis"><img src="./assets/aegis.svg" width="49%" alt="aegis"/></a>
-</p>
-<p align="center">
-  <a href="https://github.com/kushaltalati/web-automation-agent"><img src="./assets/webagent.svg" width="49%" alt="web-automation-agent"/></a>
-  <a href="https://github.com/kushaltalati/search-typeahead"><img src="./assets/typeahead.svg" width="49%" alt="search-typeahead"/></a>
-</p>
+`icpc-2026-chennai-regionals` `codeforces-specialist *1418` `codechef-3★ *1690` `shaastra-iitm-finalist` `hpair-2025-tokyo` `open-source` `low-latency` `ai-agents` `rl-environments`
 
-<sub><b>live:</b> <a href="https://aegis-one-livid.vercel.app">aegis</a> · <a href="https://notebooklm-rag-eta.vercel.app">notebooklm-rag</a> · <a href="https://poker-frontend-tau.vercel.app">poker</a> · <a href="https://personas-chatbot-phi.vercel.app">personas-chatbot</a> · <a href="https://kwazy-stats.vercel.app">cp-review-hub</a> &nbsp;|&nbsp; <b>also:</b> <a href="https://github.com/AkshatKushwaha-exe/minidb-adbms">minidb</a> (DB engine from scratch) · <a href="https://github.com/kushaltalati/triage-env">triage-env</a> (OpenEnv RL env) · <a href="https://github.com/kushaltalati/IncidentIQ">IncidentIQ</a></sub>
+`c++` `python` `typescript` `java` `go` `next.js` `nestjs` `fastapi` `postgres` `redis` `docker` `kubernetes` `terraform`
 
-### stack
+#### Example
 
-<p align="center"><img src="https://skillicons.dev/icons?i=cpp,python,ts,java,go,nodejs,nextjs,react,nestjs,fastapi,postgres,redis,docker,kubernetes,terraform,linux&perline=8&theme=dark" alt="C++, Python, TypeScript, Java, Go, Node.js, Next.js, React, NestJS, FastAPI, Postgres, Redis, Docker, Kubernetes, Terraform, Linux"/></p>
+```
+input
+contact kushaltalati
+```
+```
+output
+kushal.bt21@gmail.com
+linkedin.com/in/kushaltalati
+codeforces.com/profile/kushaltalati_07 · codechef.com/users/kushaltalati · leetcode.com/u/kushaltalati
+```
 
-<a href="mailto:kushal.bt21@gmail.com"><img src="./assets/contact.svg" width="100%" alt="mail kushal.bt21@gmail.com"/></a>
+#### Note
+
+I like problems where the right answer is measurable: a latency percentile, a merged PR, a green verdict. Looking for **2027 internships** in systems, infrastructure and AI agents.

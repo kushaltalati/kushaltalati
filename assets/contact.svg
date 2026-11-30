@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96">
-  <style>.m{font-family:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace}.cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}</style>
-  <rect width="1200" height="96" rx="14" fill="#0b0f15" stroke="#222b3a"/>
-  <text x="40" y="55" class="m" font-size="18" fill="#8b98a9"><tspan fill="#ffb454">$</tspan> mail kushal.bt21@gmail.com  <tspan fill="#5c6a7d"># internships 2027 · systems, infra, agents</tspan></text>
-  <rect x="842" y="40" width="10" height="20" fill="#ffb454" class="cur"/>
-</svg>
