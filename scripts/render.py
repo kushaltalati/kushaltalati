@@ -136,10 +136,10 @@ def statement(max_rating, contests):
     b.append('<text x="32" y="298" class="s" font-size="18">Determine whether this candidate should join your team in <tspan font-weight="bold">2027</tspan>.</text>')
     b.append('<text x="32" y="342" class="s" font-size="22" font-weight="bold">Constraints</text>')
     cons = [
+        'qualified for the <tspan font-style="italic">ICPC 2026 Chennai Regionals</tspan>, team O(1) hope',
         '<tspan font-style="italic">merged PRs into microsoft/PyRIT</tspan> = 6',
         '<tspan font-style="italic">problems solved</tspan> ≥ 2000, <tspan font-style="italic">CodeChef max</tspan> = 1690',
         f'<tspan font-style="italic">Codeforces max</tspan> = {max_rating} over {contests} rated contests',
-        'qualified for the <tspan font-style="italic">ICPC 2026 Chennai Regionals</tspan>, team O(1) hope',
         'It is guaranteed that the answer exists.',
     ]
     for i, t in enumerate(cons):
@@ -259,7 +259,6 @@ def example():
          '<text x="34" y="70" class="v" font-size="13" font-weight="bold">input</text>',
          f'<clipPath id="ty"><rect class="typ" x="36" y="84" width="{n * cw:.0f}" height="34"/></clipPath>',
          f'<text x="36" y="108" class="m" font-size="16" textLength="{n * cw:.0f}" lengthAdjust="spacingAndGlyphs" clip-path="url(#ty)">{cmd}</text>',
-         f'<rect class="caret" x="36" y="94" width="9" height="18" fill="#333"/>',
          f'<rect x="24" y="172" width="{W - 48}" height="12" fill="#f8f8f8"/>',
          f'<rect x="24" y="146" width="{W - 48}" height="26" fill="#efefef" stroke="#ccc"/>',
          f'<path d="M24,172 V184 M{W - 24},172 V184" stroke="#ccc"/>',
@@ -267,10 +266,7 @@ def example():
          f'<text x="{W - 34}" y="164" class="v" font-size="11" fill="#888" text-anchor="end">click a line to open it</text>']
     T = 1.6
     style = (f".typ{{transform-origin:36px 0;transform:scaleX(0);animation:t {T}s steps({n}) .3s forwards}}"
-             "@keyframes t{to{transform:scaleX(1)}}"
-             f".caret{{animation:c {T}s steps({n}) .3s forwards,b 1s steps(1) {T + .3}s infinite}}"
-             f"@keyframes c{{to{{transform:translateX({n * cw:.0f}px)}}}}"
-             "@keyframes b{50%{opacity:0}}")
+             "@keyframes t{to{transform:scaleX(1)}}")
     write("example.svg", svg(184, "".join(b), style=style))
     ostyle = ".o{opacity:0;animation:o .3s forwards}@keyframes o{to{opacity:1}}"
     for i, line in enumerate(OUTPUT):
